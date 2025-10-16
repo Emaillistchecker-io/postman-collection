@@ -54,7 +54,8 @@ The collection is organized into 4 main folders:
 ### 📧 Email Verification
 - **Verify Single Email** - Verify a single email address
 - **Verify Single Email with Timeout** - Verify with custom timeout (5-60 seconds)
-- **Submit Batch Verification** - Submit up to 10,000 emails for batch verification
+- **Submit Batch Verification** - Submit up to 10,000 emails for batch verification (JSON array)
+- **Submit Batch Verification (File Upload)** - Upload CSV, TXT, or XLSX file for batch verification
 - **Get Batch Status** - Check the progress of batch verification
 - **Get Batch Results (JSON)** - Download results in JSON format
 - **Get Batch Results (CSV)** - Download results in CSV format
@@ -114,6 +115,7 @@ POST {{base_url}}/verify
 
 ### Submit Batch Verification
 
+**Method 1: JSON Array**
 ```json
 POST {{base_url}}/verify/batch
 
@@ -128,6 +130,21 @@ POST {{base_url}}/verify/batch
 }
 ```
 
+**Method 2: File Upload**
+```
+POST {{base_url}}/verify/batch/upload
+Content-Type: multipart/form-data
+
+file: [CSV, TXT, or XLSX file]
+name: "My Email List" (optional)
+auto_start: true (optional)
+```
+
+**Supported file formats:**
+- CSV (.csv) - Comma-separated values
+- TXT (.txt) - Plain text, one email per line
+- Excel (.xlsx, .xls) - Excel spreadsheet
+
 **Response:**
 ```json
 {
@@ -135,6 +152,7 @@ POST {{base_url}}/verify/batch
         "id": 123,
         "status": "processing",
         "total_emails": 3,
+        "filename": "emails.csv",
         "created_at": "2025-01-15T10:30:00Z"
     }
 }

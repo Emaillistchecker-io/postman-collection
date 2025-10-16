@@ -101,6 +101,43 @@
 					"response": []
 				},
 				{
+					"name": "Submit Batch Verification (File Upload)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": [],
+									"description": "CSV, TXT, or XLSX file (max 10MB, 10,000 emails)"
+								},
+								{
+									"key": "name",
+									"value": "My Email List",
+									"type": "text",
+									"description": "Optional name for the batch"
+								},
+								{
+									"key": "auto_start",
+									"value": "true",
+									"type": "text",
+									"description": "Auto-start verification (default: true)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/verify/batch/upload",
+							"host": ["{{base_url}}"],
+							"path": ["verify", "batch", "upload"]
+						},
+						"description": "Upload a file for batch verification (CSV, TXT, or XLSX)\n\nSupported formats:\n- CSV (.csv) - Comma-separated values\n- TXT (.txt) - Plain text, one email per line\n- Excel (.xlsx, .xls) - Excel spreadsheet\n\nFile will be automatically parsed to extract emails.\nMax file size: 10MB\nMax emails: 10,000"
+					},
+					"response": []
+				},
+				{
 					"name": "Get Batch Status",
 					"request": {
 						"method": "GET",
