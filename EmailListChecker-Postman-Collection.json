@@ -1,0 +1,341 @@
+{
+	"info": {
+		"_postman_id": "emaillistchecker-api-collection",
+		"name": "EmailListChecker API",
+		"description": "Official Postman Collection for EmailListChecker email verification API\n\nGet your API key from: https://platform.emaillistchecker.io/api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{api_key}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://platform.emaillistchecker.io/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "api_key",
+			"value": "your_api_key_here",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Email Verification",
+			"item": [
+				{
+					"name": "Verify Single Email",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@example.com\",\n    \"smtp_check\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/verify",
+							"host": ["{{base_url}}"],
+							"path": ["verify"]
+						},
+						"description": "Verify a single email address\n\nReturns:\n- email: Email address verified\n- result: deliverable | undeliverable | risky | unknown\n- reason: VALID | INVALID | ACCEPT_ALL | DISPOSABLE | etc.\n- score: Deliverability score (0.0 - 1.0)\n- disposable: Is disposable email\n- role: Is role-based email\n- free: Is free provider\n- smtp_provider: Email provider name\n- mx_records: List of MX records\n- domain: Email domain"
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Single Email with Timeout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@example.com\",\n    \"timeout\": 30,\n    \"smtp_check\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/verify",
+							"host": ["{{base_url}}"],
+							"path": ["verify"]
+						},
+						"description": "Verify email with custom timeout (5-60 seconds)"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Batch Verification",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"emails\": [\n        \"user1@example.com\",\n        \"user2@example.com\",\n        \"user3@example.com\"\n    ],\n    \"name\": \"My Campaign List\",\n    \"auto_start\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/verify/batch",
+							"host": ["{{base_url}}"],
+							"path": ["verify", "batch"]
+						},
+						"description": "Submit a batch of emails for verification (max 10,000 emails)\n\nReturns batch ID and status"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Batch Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/verify/batch/:batch_id",
+							"host": ["{{base_url}}"],
+							"path": ["verify", "batch", ":batch_id"],
+							"variable": [
+								{
+									"key": "batch_id",
+									"value": "123",
+									"description": "Batch ID from submit batch request"
+								}
+							]
+						},
+						"description": "Get the status of a batch verification\n\nReturns progress, total emails, processed count, and results summary"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Batch Results (JSON)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/verify/batch/:batch_id/results?format=json&filter=all",
+							"host": ["{{base_url}}"],
+							"path": ["verify", "batch", ":batch_id", "results"],
+							"query": [
+								{
+									"key": "format",
+									"value": "json",
+									"description": "Output format: json, csv, txt"
+								},
+								{
+									"key": "filter",
+									"value": "all",
+									"description": "Filter: all, valid, invalid, risky, unknown"
+								}
+							],
+							"variable": [
+								{
+									"key": "batch_id",
+									"value": "123"
+								}
+							]
+						},
+						"description": "Download batch verification results in JSON format"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Batch Results (CSV)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/verify/batch/:batch_id/results?format=csv&filter=valid",
+							"host": ["{{base_url}}"],
+							"path": ["verify", "batch", ":batch_id", "results"],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								},
+								{
+									"key": "filter",
+									"value": "valid",
+									"description": "Only return valid emails"
+								}
+							],
+							"variable": [
+								{
+									"key": "batch_id",
+									"value": "123"
+								}
+							]
+						},
+						"description": "Download batch results in CSV format, filtered for valid emails only"
+					},
+					"response": []
+				}
+			],
+			"description": "Email verification endpoints"
+		},
+		{
+			"name": "Email Finder",
+			"item": [
+				{
+					"name": "Find Email by Name",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"domain\": \"example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/finder/email",
+							"host": ["{{base_url}}"],
+							"path": ["finder", "email"]
+						},
+						"description": "Find email address by first name, last name, and domain\n\nReturns most likely email and confidence score"
+					},
+					"response": []
+				},
+				{
+					"name": "Find Emails by Domain",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"domain\": \"example.com\",\n    \"limit\": 50,\n    \"offset\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/finder/domain",
+							"host": ["{{base_url}}"],
+							"path": ["finder", "domain"]
+						},
+						"description": "Find all known emails for a specific domain\n\nSupports pagination with limit and offset"
+					},
+					"response": []
+				},
+				{
+					"name": "Find Emails by Company",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"company\": \"Acme Corporation\",\n    \"limit\": 10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/finder/company",
+							"host": ["{{base_url}}"],
+							"path": ["finder", "company"]
+						},
+						"description": "Find emails associated with a company name\n\nReturns possible domains and found emails"
+					},
+					"response": []
+				}
+			],
+			"description": "Email finder and discovery endpoints"
+		},
+		{
+			"name": "Account Management",
+			"item": [
+				{
+					"name": "Get Credits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/credits",
+							"host": ["{{base_url}}"],
+							"path": ["credits"]
+						},
+						"description": "Get current credit balance and plan information\n\nReturns:\n- balance: Current credit balance\n- used_this_month: Credits used this month\n- plan: Current plan name"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Usage Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/usage",
+							"host": ["{{base_url}}"],
+							"path": ["usage"]
+						},
+						"description": "Get API usage statistics\n\nReturns:\n- total_requests: Total API calls made\n- successful_requests: Successful API calls\n- failed_requests: Failed API calls"
+					},
+					"response": []
+				}
+			],
+			"description": "Account and credit management endpoints"
+		},
+		{
+			"name": "List Management",
+			"item": [
+				{
+					"name": "Get All Lists",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/lists",
+							"host": ["{{base_url}}"],
+							"path": ["lists"]
+						},
+						"description": "Get all verification lists/batches\n\nReturns array of lists with status and statistics"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete List",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/lists/:list_id",
+							"host": ["{{base_url}}"],
+							"path": ["lists", ":list_id"],
+							"variable": [
+								{
+									"key": "list_id",
+									"value": "123",
+									"description": "List ID to delete"
+								}
+							]
+						},
+						"description": "Delete a verification list by ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Verification list management endpoints"
+		}
+	]
+}
